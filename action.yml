@@ -1,0 +1,28 @@
+name: IPWHOIS.net Blacklist Check
+description: Check IP addresses against the IPWHOIS.net blacklist and fail the job when one is listed.
+author: IPWHOIS.net
+branding:
+  icon: shield
+  color: gray-dark
+inputs:
+  ips:
+    description: IP addresses to check, separated by spaces, commas or new lines. Domains are resolved to their server address.
+    required: true
+  fail-on-listed:
+    description: Fail the step when at least one address is listed.
+    required: false
+    default: 'true'
+  api-key:
+    description: Optional IPWHOIS.net API key. Without one you get 200 checks a day per runner IP. Keep it in a secret.
+    required: false
+    default: ''
+outputs:
+  listed:
+    description: Comma separated list of the addresses that are on the blacklist. Empty when none is.
+  listed-count:
+    description: How many addresses are listed.
+  results:
+    description: JSON array with one object per address (query, ip, listed, isp, country, report_url, error).
+runs:
+  using: node24
+  main: index.js
